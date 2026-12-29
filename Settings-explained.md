@@ -1,14 +1,15 @@
 ---
 
-[ [Help & Info] ](#help--info) [ [General] ](#general) [ [ Backup ] ](#backup) [ [Search settings] ](#search-settings) [ [Search providers] ](#search-providers)
-[ [Subtitles search] ](#subtitles-search) [ [Post processing] ](#post-processing) [ [ Notifications] ](#notifications) [ [Anime] ](#anime)
+[ [Help & Info] ](#help--info) [ [General] ](#general) [ [Backup & Restore] ](#backup--restore) [ [Search Settings] ](#search-settings) [ [Search Providers] ](#search-providers)
+[ [Subtitles Search] ](#subtitles-search) [ [Post Processing] ](#post-processing) [ [Notifications] ](#notifications) [ [Anime] ](#anime)
 
 ---
 
-## The settings (gearwheels) section explained.
+## The settings (gearwheels) section explained
 
-- This is the section where you configure SickChill to your likings.  
-  As you can see below SickChill supports a massive amount of customization settings, and might lead to some confusion. With this wiki we will try to explain the settings in more details. As many of those settings are for advanced user only, make sure you understand what the setting does before setting.
+- This is the section where you configure SickChill to your liking.  
+  SickChill supports a large number of customization settings. Many of these settings are for advanced users only, so make sure you understand what a setting does before changing it.  
+  The gearwheels menu also includes **API Builder** at the bottom for testing SickChill API calls.
 
 ![status menu](images/SettingsIcon.png)
 
@@ -17,224 +18,265 @@
 ![Help Info](images/HelpInfo.png)
 
 - `SickChill Info:`  
-  This shows the version of SickChill you are running, you can tell if you missed updates along with Python, SSL, and OS to help you or the Developers trouble shoot a problem you have.
+  Shows your install method, SickChill version, branch/revision, and database version to help you or the developers troubleshoot issues.
 - `Python Version:`  
-  This shows your Python version. SickChill needs a minimal version of 3.6 but the more recent the better. Also make sure pyopenssl and cryptography modules are included in your Python version.
+  Shows your Python version. Make sure you are running a supported Python 3 release with `pyopenssl` and `cryptography` installed.
+- `OS:`  
+  Shows the operating system and platform SickChill is running on.
 - `Locale:`  
-  This shows your Locale (language) setting that your system uses. Its strongly advised that u use UTF-8 to prevent any problems with special characters.
+  Shows the system locale (language) setting. UTF-8 is strongly advised to prevent problems with special characters.
 - `User:`  
-  This shows the user on your system that is running SickChill.
+  Shows the system user account running SickChill.
 - `Program Folder:`  
   Shows the location of your SickChill program folder.
 - `Config File:`  
-  Shows the location of your config.ini file. It includes all your settings for SickChill.
+  Shows the location of your `config.ini` file, which stores all of your SickChill settings.
 - `Database Files:`  
-  Shows the location of your database files. It includes all your shows for SickChill.
+  Shows the location of your database files (including `sickchill.db`, `cache.db`, and `failed.db`).
 - `Cache Folder:`  
-  Shows the location of your cache folder. It includes all your search data, banners and other temporary files for SickChill.
+  Shows the location of your cache folder (search data, banners, posters, and temporary files).
 - `Log Folder:`  
-  Shows the location of your sickchill.log file. It includes all the events, warnings and errors. If you ever experience problems or issues, the log will be your best friend.
+  Shows the location of your `sickchill.log` file, which records events, warnings, and errors.
 - `Executable:`  
   Shows the location of the Python executable.
 - `Main Script:`  
-  Shows the location of the main sickchill.py used to start SickChill.
-- `Website, Wiki, Source, IRC Chat, Discord, Slack, Telegram:`
-
-Key resource links should you wish to chat or fix something that's gone wrong.
+  Shows the location of the main script used to start SickChill.
+- `Website, Wiki, Source, Discord, etc.:`  
+  Key resource links if you need documentation or support.
 
 ## General
+
+General Configuration is organized into five tabs: **Misc**, **Indexer / Data**, **Interface**, **Logging**, and **Advanced**.
 
 #### Misc
 
 ![misc](images/GeneralMisc.png)
 
-- `Default Indexer Language:`  
-  With this setting you set the default language that needs to be used for your shows and metadata. Note: not for subtitles.!
 - `Launch browser:`  
   Automatically opens the SickChill web page on startup.
 - `Initial page:`  
-  Select the default page that SickChill needs to open when you access the website.
+  Select the default page that SickChill opens when you access the web interface (`Shows`, `Schedule`, `History`, or `News`).
 - `Large Screen Margins:`  
-  Have display side margins or no margins on large screens.
-- `Choose hour to update shows:`  
-  You can manually set a time at witch SickChill updates/refreshes the shows information from the indexers. (air dates etc.) Best to use a time at night when the device is idle.
+  Remove side margins on large screens.
+- `Hour to update shows:`  
+  Set the hour (0–23) when SickChill updates show information from the indexers (air dates, show ended status, etc.). Minutes are randomized on startup. It is best to pick a quiet time of day.
+- `Days between disk refreshes for shows not in the TVDB update feed:`  
+  Shows not listed in the daily TVDB update feed are disk-refreshed only if the show folder changed, or after this many days (default: `7`, mtime-only: `0`, never auto disk-refresh: `-1`).
+- `Days to wait before updating paused and ended shows:`  
+  Paused and ended shows are only updated after this many days have passed if there is an update for the show (default: `14`, daily: `0`, never: `-1`).
 - `Send to trash for actions:`  
-  This option lets SickChill move the files to a recycle bin instead of the normal permanent delete.
-  Note: doesn't work on all Operating Systems. [(NSSM / WinService workaround)](FAQs-and-Fixes#why-does-the-send-to-trash-option-not-send-the-files-to-the-recycle-bin)
-- `Number of Log files saved:`  
-  Lets you set he number of log files that are stored before deleted.
-- `Size of Log files saved:`  
-  Lets you set the size of the individual log files. Set the size to your individual needs.
-- `Use initial indexer set to:`  
-  Lets you set the default indexer (like thetvdb) when adding a new show.
-- `Timeout show indexer at:`  
-  Lets you set a custom timeout value. Don't change unless asked or the indexer is very slow to respond to your request.
+  Moves files to the system recycle bin/trash instead of permanently deleting them when using show "Remove" and delete files, and/or on scheduled deletes of the oldest log files.  
+  Note: Does not work on all operating systems. [(NSSM / WinService workaround)](FAQs-and-Fixes#why-does-the-send-to-trash-option-not-send-the-files-to-the-recycle-bin)
 - `Show root directories:`  
-  Shows an overview of your added root folder(s). These are the folders where your shows are located.  
-  You can add, edit, delete and set a default folder.
+  Manage the root folder(s) where your TV show folders are stored (for example, `/path/to/tv`).
 
 #### Updates
 
-- `Check software updates:`  
-  Lets SickChill check if there are new updates on startup, and at a specific time interval. It updates are available you will see a notification on top of your SickChill page. There you can update and check what changes where made.
+- `Check for software updates:`  
+  Display notifications when updates are available. Checks run on startup and at the configured interval.
 - `Automatically update:`  
-  Automatically approves updates and installs them.
+  Automatically fetch and install software updates on startup and in the background.
 - `Check the server every*:`  
-  Lets you set the time interval for update checks. Once a day is advised to make sure you get the latest bug-fixes.
+  Interval in hours between software update checks (default: `168` hours / 7 days).
 - `Notify on software update:`  
-  Let SickChill sent a notification for the update to all notifiers that you have configured/enabled.
+  Send a message to all enabled notifiers when SickChill has been updated.
 
-#### User Interface (Options for visual appearance.)
+#### Indexer / Data
+
+![indexer-data](images/GeneralIndexerData.png)
+
+- **Indexer options**
+  - `Default Indexer Language:`  
+    Default language used when adding shows and fetching metadata. Note: this does not set subtitle language.
+  - `Use initial indexer set to:`  
+    Default indexer (such as `theTVDB`) selected when adding new shows.
+  - `Timeout show indexer at:`  
+    Seconds of inactivity before timing out when searching for new shows (default: `20`).
+- **TheTVDB**
+  - `API key:`  
+    Optional personal TheTVDB v4 API key. Leave blank to use SickChill's built-in project key.
+  - `Subscriber PIN:`  
+    Optional. Required only if your TheTVDB key type requires a subscriber PIN.
+- **Fanart.tv**
+  - `Personal API key:`  
+    Optional personal API key from your fanart.tv account. Leave blank to use only the SickChill project key; adding a personal key shortens the delay on newly uploaded artwork.
+- **Trakt**
+  - `Client ID` / `Client Secret:`  
+    Credentials from your Trakt VIP API application (`trakt.tv/oauth/applications`). Trakt VIP is required for this integration. Once saved, **Add From Trakt Lists** becomes available on the Add Shows page.
+  - `Username:`  
+    Your Trakt account username.
+  - `Trakt Authorization:`  
+    Click **Authorize with Trakt** (device code flow) or use the optional legacy **Get Trakt PIN** flow to authorize SickChill. Enable Trakt notifications and sync under **Settings -> Notifications**.
+
+#### Interface
 
 ![interface-1](images/GeneralInterface.png)
 
-- `Interface Language:`  
-  Language selection, system language or other.
-- `Display theme:`  
-  Currently there are 2 themes to chose from. The Dark and Light theme. Chose the theme of your preference.
-- `Interface Language:`  
-  Language selection, system as default.
-- `Use a background image:`  
-  Set your own background.
-- `Show fanart in the background, Fanart transparency:`  
-  Show fanart of shows in their background and their transparency.
-- `Use a custom stylesheet file:`  
-  Define your own stylesheet for SickChill pages.
-- `Show all series:`  
-  Show all episodes or only latest/last season episodes list.
-- `Days to wait before updating ended shows:`  
-  Number of days before show is marked as ended.??
-- `Sort with "The", "A", "An":`  
-  When sorting the show list on name, you can choose to remove "The", "A", "An" from the name. Personal preference.
-- `Missed episodes range:`  
-  Set the range in days of the missed episodes in the Coming Episode page
-- `Display fuzzy dates:`  
-  move absolute dates into tooltips and display e.g. "Last Thu", "On Tue"  
-  `Trim zero padding`  
-  Remove leading zero "0" on hours and date of month.  
-  `Date style:`  
-  Lets you chose the Date style for how a date should be shown. yyyy-mm-dd thursday-mm-yy etc.  
-  `Time style:`  
-  Use AM/PM time or 24hr.
-- `Timezone:`  
-  Lets you set the timezone. Display dates and times in either your timezone or the shows network timezone
-- `Download url:`  
-  [See here](How-to-use-Download-url)
+**User Interface** (Options for visual appearance)
 
-#### Web Interface
+- `Interface Language:`  
+  Select the web interface language (`System Language` by default). Save and refresh your browser to apply.
+- `Display theme:`  
+  Choose between the **Dark** and **Light** themes. Save and refresh your browser to apply.
+- `Use a background image` / `Background Path:`  
+  Use a custom background image for SickChill.
+- `Show fanart in the background` / `Fanart transparency:`  
+  Display show fanart in the background on the show summary page and adjust its transparency.
+- `Use a custom stylesheet file` / `Stylesheet File Path:`  
+  Apply your own `.css` stylesheet to SickChill (for advanced users).
+- `Show all seasons:`  
+  Show all seasons on the show summary page instead of only the latest season.
+- `Sort with "The", "A", "An":`  
+  Include leading articles when sorting show lists.
+- `Definite/Indefinite articles to remove for sorting:`  
+  Pipe-separated list of leading articles to ignore when sorting (default: `the|a|an`).
+- `Missed episodes range:`  
+  Set the range in days for missed episodes shown on the **Schedule** page.
+- `Display fuzzy dates:`  
+  Move absolute dates into tooltips and display relative dates such as "Last Thu" or "On Tue".
+- `Trim zero padding:`  
+  Remove leading `0` from hours and day-of-month numbers.
+- `Date style:`  
+  Choose how dates are formatted.
+- `Time style:`  
+  Choose between 12-hour (AM/PM) or 24-hour time format.
+- `Timezone:`  
+  Display dates and times in either your `Local` timezone or the show's `Network` timezone.
+- `Download url:`  
+  Optional URL where shows can be downloaded directly from the episode list. [See here](How-to-use-Download-url).
+
+**Web Interface**
 
 - `API key:`  
-  The API key is used by external apps like download clients to communicate with SickChill. Generate a key and add it to your preferred app.
+  Used by external apps and scripts to communicate with SickChill. Click **Generate** to create or rotate a key.
 - `HTTP logs:`  
-  This enables logs from the internal Tornado web server. Let this be disabled unless ask to enable.
-- `HTTP username:`  
-  You can set a username and password when opening the SickChill website.
-- `HTTP password:`  
-  You can set a username and password when opening the SickChill website.
+  Enable logs from the internal web server. Keep disabled unless troubleshooting.
+- `HTTP username` / `HTTP password:`  
+  Set credentials to require login when opening the SickChill web interface. Leave blank for no authentication.
 - `HTTP port:`  
-  The port on witch SickChill accepts http connections. Make sure no other application uses this port.!
+  Web port SickChill listens on (default: `8081`). Make sure no other application uses this port.
 - `Notify on login:`  
-  Get notified when a new login happens in webserver.
+  Send a notification when a new login occurs on the web interface.
 - `Listen on IPv6:`  
-  Enable ipv6 support and attempt binding to any available IPv6 address.
-- `Enable HTTPS:`  
-  lets you enable HTTPS for secure connections.
-- `HTTPS certificate:`  
-  file name or path to HTTPS certificate
-- `HTTPS key:`  
-  file name or path to HTTPS key
+  Attempt binding to any available IPv6 address.
+- `Enable HTTPS` / `HTTPS certificate` / `HTTPS key:`  
+  Enable HTTPS access and specify paths to your certificate and key files.
 - `Reverse proxy headers:`  
-  ?
+  Accept reverse proxy headers (`X-Forwarded-For`, `X-Forwarded-Host`, and `X-Forwarded-Proto`) when running SickChill behind a reverse proxy.
 
-#### Advanced Settings
+#### Logging
+
+![logging-settings](images/GeneralLogging.png)
+
+*A restart is required after changing Log Dir; Enable debug requires saving and refreshing the logger.*
+
+- `Log Dir:`  
+  Folder where SickChill log files are written (for example, `/path/to/logs`).
+- `Notify on Logged Errors:`  
+  Send logged errors to your enabled notifiers.
+- `Enable debug:`  
+  Enable debug logging for more detailed troubleshooting output.
+- `Enable database debug:`  
+  Enable database debug logging (very verbose; use only when diagnosing database issues).
+- `Number of Log files saved:`  
+  Number of rotated log files kept before the oldest are deleted (default: `5`).
+- `Size of Log files saved:`  
+  Maximum size in MB of each log file before rotation (default: `1 MB`, max: `100 MB`).
+
+#### Advanced
 
 ![advanced-settings](images/GeneralAdvanced.png)
 
+- `Enable database WAL mode:`  
+  Default: disabled. Enables SQLite Write-Ahead Logging (WAL) for better concurrency. Requires a restart. If WAL files cannot be created, SickChill automatically falls back to the default journal mode.
+- `Database cache size (MB):`  
+  Default: `8 MB`. Larger values can improve performance on systems with spare RAM. Requires a restart.
 - `CPU throttling:`  
-  Lets you control the CPU usage. Can be handy on low powered devices.Note : High is lower and Low is higher CPU use.
+  Control CPU usage (`Normal` default). Note: `High` means lower CPU use, and `Low` means higher CPU use.
 - `Anonymous redirect:`  
-  Lets you set backlink protection via anonymizer service when opening a link.
-- `Enable debug:`  
-  Lets you enable debug logs. This gives you more log information than normal. Essential requirement for troubleshooting if you encounter an error/bug.
+  Backlink protection via an anonymizer service when opening external links (must end in `?`).
 - `Verify SSL Certs:`  
-  This feature enables the verification of SSL certificates for HTTPS etc. This should only be disabled in case of SSL errors or for testing. But first check if you have installed python correctly with pyopenssl and cryptology.
+  Verify SSL certificates for HTTPS connections. Only disable for broken SSL installations or testing.
 - `No Restart:`  
-  Only shutdown when restarting SC. Only select this when you have external software restarting SC automatically when it stops (like FireDaemon)
+  Only shut down when restarting SickChill. Select this only if external service supervision (such as systemd or FireDaemon) automatically restarts SickChill.
 - `Encrypt passwords:`  
-  Lets you encrypt passwords in your config.ini file. Make sure the password only contains ASCII characters.
+  Encrypt passwords stored in `config.ini`. Passwords must contain only ASCII characters.
 - `Unprotected calendar:`  
-  By default the calendar is protected. This options disables the protection so that a third party app can access it. (like Google Calendar)
+  Allow subscribing to the iCal calendar feed without username/password (needed by services such as Google Calendar).
+- `Google Calendar Icons:`  
+  Show an icon next to exported calendar events in Google Calendar.
 - `Proxy host:`  
-  Let you set a Proxy to use with SickChill.
+  Optional proxy to use when connecting to providers (with an option to also use it for indexers like TVDB, XEM, AniDB).
+- `Skip Remove Detection:`  
+  Skip detection of removed episode files. If disabled, missing files are updated to the default deleted episode status.
+- `Ignore Broken Symbolic Links:`  
+  Log broken symbolic link warnings as debug messages when calculating show size.
 - `Default deleted episode status:`  
-  Lets you set the default status of shows that have been deleted or have already been aired and not found in the folder.
+  Status assigned to episodes whose media files have been deleted (for example, `Archived` preserves the previously downloaded quality).
 
-#### GitHub
+## Backup & Restore
 
-- `Branch version:`  
-  This shows the SickChill versions you can select. Master branch is the default and the Develop branch is hidden, and can only be accessed if a GitHub account is added. Users should always use Master and only switch to Develop if asked or if they wish to assist in testing the latest edits.
-- `GitHub username:`  
-  Here you can add your GitHub username.
-- `GitHub password:`  
-  Here you can add your GitHub password.
-- `GitHub remote for branch:`  
-  default:origin. Access repo configured remotes (save then refresh browser)
-- `Git executable path:`  
-  only needed if OS is unable to locate git from env
-
-## Backup
-
-- This sections allows you to create a backup of your SickChill settings. The files include :
-  - `sickchill.db` That contains all your shows
-  - `config.ini` That contains all your settings
-  - `Cache folder` That contains all your search results
+- Allows you to create and restore a backup of your SickChill configuration and data:
+  - `sickchill.db` (your shows and episode data)
+  - `config.ini` (your settings)
+  - `Cache folder` (cached images and search data)
 
 ![backup](images/backup.png)
 
 - `Backup:`  
-  Lets you set the backup folder where SickChill saves your backup.
+  Select the folder where SickChill saves your backup archive.
 
 ![restore](images/restore.png)
 
 - `Restore:`  
-  Lets you browse and select your backup file to be restored.
+  Browse and select a backup archive to restore.
 
 ## Search Settings
 
-- This sections allows you to set all Search related settings.
+This section configures how SickChill searches for episodes and sends downloads to your NZB or torrent clients.
 
 #### Episode Search
 
 ![episode-search-1](images/SearchEpisodes.png)
 
 - `Randomize Providers:`  
-  By default SickChill searches the provider list from top to the bottom. If you enable this setting, SickChill will randomize the search order.
+  Randomize the provider search order instead of searching strictly from top to bottom.
 - `Download propers:`  
-  Sometimes releases that are uploaded get "nuked" by the scene. This means there is something wrong with the file. Like it has freezes, no audio or other defects. Then a new file is released witch is called a Proper. If you enable this function SickChill will automatically search for propers of episodes you have already downloaded and snatch the proper if it finds one.
+  Automatically search for and download `PROPER` / `REPACK` / `REAL` releases to replace nuked downloads.
+- `Proper search window:`  
+  Number of days (1–7, default: `2`) to look back for `PROPER`/`REPACK`/`REAL` episodes.
 - `Check propers every:`  
-  Lets you set the frequency of when Propers are searched for.
+  Frequency for checking for proper releases.
 - `FlareSolverr URI:`  
-  Lets you set the URL of your flaresolverr server (experimental).
+  URL of your FlareSolverr server (e.g., `http://localhost:8191/v1`). Experimental.
 - `Backlog search day(s):`  
-  Lets you set the Backlog search frequency. Backlog is only used if episodes cant be found with the Daily search.
+  Number of days covered by a "Forced Backlog Search" (e.g., `7` days).
+- `Backlog search frequency:`  
+  Time in minutes between automatic backlog searches (minimum `720`).
 - `Daily search frequency:`  
-  Lets you set the Daily search frequency. This is the main search for finding episodes. The default recommendation is 120 minutes. Don't go below 30 minutes!.
+  Time in minutes between daily searches (minimum `10`; a moderate interval such as 40–120 minutes is recommended to avoid hammering providers).
 - `Cache Retention:`  
-  The number of days that cached results are stored. If you use NZB's than check what the retention of your Usenet server is and add the value in this field. This prevents SickChill from sending episode NZB's that are not on your Usenet server anymore. Most paid Usenet servers have a retention above 1000 days, but ISP servers generally offer much less like 31 days.
+  Number of days cached search results are kept (default: `30` days).
 - `Ignore words:`  
-  If SickChill comes across any of those words in the title of a search result, the result will be SKIPPED. Applies to all shows. USE WITH CAUTION!
+  Comma-separated words; any search result containing one or more of these words is skipped. Applies to all shows. Use with caution.
 - `Prefer words:`  
-  SickChill can PREFER search results with these words in the title and in the order entered. Applies to all shows. USE WITH CAUTION!
+  Comma-separated words; search results containing these words are preferred in the order listed. Applies to all shows.
 - `Require words:`  
-  SickChill SKIPS/IGNORES all search results that don't have those words in the title. Applies to all shows. USE WITH CAUTION!
+  Comma-separated words; results matching none of these words are ignored. Prefixing a word with `+` (e.g., `word1,+word2,word3`) requires all `+`-prefixed words to be present.
+- `Ignore language names in subbed results:`  
+  Comma-separated language codes to ignore in subbed releases (e.g., `dk` ignores `dksub`, `dksubs`, `dksubbed`).
 - `Allow high priority:`  
-  This sets downloads of recently aired episodes to high priority. So those get priority over already aired episodes. Some download clients like SABnzb allow sending with high priority to prioritize downloads.
+  Set downloads of recently aired episodes to high priority in supported download clients.
 - `Use Failed Downloads:`  
-  Lets you enable failed downloads. This will also allow adding bad/failed torrents/nzb to the failed.db so that they aren't downloaded again.
+  Enable Failed Download Handling so bad/failed downloads are recorded in `failed.db` and not snatched again.
 - `Delete Failed:`  
-  Lets you enable automatic delete of left of files of Failed Downloads. Only visible if above "Use Failed Downloads" is selected.
+  Automatically delete leftover files from failed downloads (visible when `Use Failed Downloads` is enabled).
 - `Backlog search for missing only:`  
-  This restricts backlog searches to missing episodes only, it also ignores episodes that are already downloaded and not a preferred quality.
+  Restrict backlog searches to missing episodes only, ignoring downloaded episodes that are not yet a preferred quality.
+- `Backlog quality search:`  
+  How far back the quality backlog looks for episodes that can be upgraded (default: `1 year`; set `0` to search all aired quality mismatches).
+- `Episode Skipped if older than:`  
+  Number of days since an episode aired after which older episodes are set to `Skipped` (default: `30` days; set `0` to disable).
 
 #### NZB Search
 
@@ -242,308 +284,264 @@ Key resource links should you wish to chat or fix something that's gone wrong.
 ![nzbget](images/SearchNZB.png)
 
 - `Search NZBs:`  
-  Enable this setting if you plan to use NZB's and usenet to snatch your shows.
+  Enable NZB search providers for Usenet downloads.
+- `Usenet retention:`  
+  Age limit in days for NZBs matching your Usenet provider's retention.
 - `Send .nzb files to:`  
-  Select you download client. Currently, the directly supported NZB clients are SABnzbd and NZBget. However, for all other clients you can use the blackhole method. With this method SickChill places the NZB in a folder of your choosing. Simply let your download client monitor that folder for new NZB files. And the download client does the rest. This makes SickChill compatible with almost every download client out there.
-- `SABnzbd server URL:`  
-  Add the URL where your SABnzbd client is located.
-- `SABnzbd username:`  
-  Add the username of SABnzbd.
-- `SABnzbd password:`  
-  Add the password of SABnzbd.
-- `SABnzbd API key:`  
-  Add the API key of SABnzbd. This allows SickChill to send the nzb directly to SABnzbd. You can find the key in your SABnzb configuration.
-- `Use SABnzbd category:`  
-  Set the category that SABnzbd uses for tv shows. Default is TV.
-- `Use SABnzbd category for anime:`  
-  Set the category that SABnzbd uses for anime shows. Default is anime.
-- `Use forced priority:`  
-  enable to change priority from HIGH to FORCED. This allows NZBs to even start when SABnzbd is Paused.
+  Choose your NZB download client (`SABnzbd`, `NZBget`, `Synology Download Station`, or `Black hole` to save `.nzb` files into a watched folder).
+- `SABnzbd / NZBget settings:`  
+  Configure the server URL/host:port, credentials or API key, categories (standard, backlog, anime, and anime backlog), and priority options (`Use forced priority` for SABnzbd or `NZBget priority`).
 
 #### Torrent Search
 
-- This sections allows you to set the torrent download client.
+This tab configures your torrent download client.
 
 ![torrent-search](images/SearchTorrDLS.png)
 
 - `Search torrents:`  
-  Enable this function to download yous shows with Torrents.
-- `Send .torrent files to:`  
-  This allows you to set the direct torrent download clients. Currently supported are. : uTorrent, Transmission, Deluge, Synology Download Station, rTorrent QBittorrent. Also, the blackhole method is supported, so that almost every Torrent download client is supported.
-- `Synology DS host:port:`  
-  Add the address and port of Synology Download Station.
-- `Synology DS username:`  
-  The username of the Synology account. (best to use the admin account to prevent permission issues.)
-- `Synology DS password:`  
-  The password of the Synology account.
-- `Downloaded files location:`  
-  Here you can set a manual download location. If blank the default Download Station folder is used.
+  Enable torrent search providers (required for built-in torrent providers including **Jackett-SC**).
+- `Trackers list:`  
+  Optional extra trackers to append to magnet links.
+- `Send torrents to:`  
+  Select your torrent client (such as `qBittorrent`, `Transmission`, `Deluge`, `uTorrent`, `rTorrent`, `Synology Download Station`, or `Black hole`).
+- `Client connection & folders:`  
+  Configure the client host:port, RPC URL / HTTP authentication / certificate verification (depending on client), username, password, torrent labels (standard and anime), downloaded/incomplete folder paths, `Minimum seeding time`, `Start torrent paused`, and `Allow high bandwidth`.
 
 ## Search Providers
 
-- This sections allows you to set up your Search Providers
+This section lets you enable, prioritize, and configure your NZB and Torrent search providers.
 
 #### Provider Priorities
 
-This sections allows you to enable/disable the providers you want to use and drag&drop them in the order you like them to be searched. Al-trough SickChill has already a large number of build-in providers it can be that your favorite provider is not yet added. Don't worry, SickChill has the possibility to add almost every NZB/Torrent provider that is out there. This can be done by adding a Custom provider. Especially for NZB providers it's better to set them up manually, that gives you the most flexibility and efficiency while searching. For more information see the explanations below. Click for [Jackett specific guide](Settings-jackett).
+Enable or disable providers and drag and drop them into the order you want them searched. Built-in NZB and Torrent providers (including **Jackett-SC**) appear together in this list. For Jackett setup, see the [Jackett setup guide](Settings-jackett).
 
-#### Build-in NZB (and Custom) Providers
-
-![provider-priorities-nzb](images/provider-priorities-nzb.png)
-
-#### Build-in Torrent providers (as of Juli 2015)
-
-![provider-priorities-torrent](images/provider-priorities-torrent.png)
+![provider-priorities](images/provider-priorities-torrent.png)
 
 #### Provider Options
 
-- This sections allows you to configure the providers.
+Configure settings for each enabled provider.
 
 ![provider-options](images/provider-options.png)
 
 - `Configure provider:`  
-  Those the provider you want to modify. (only enabled providers are shown in the list.)
-- `URL:`  
-  The url of the provider.
-- `API key:`  
-  Add here the API key that the provider has supplied you with.
+  Select an enabled provider to configure.
+- `URL / Site URL & API key:`  
+  Connection details and credentials for the selected provider (for **Jackett-SC**, this also includes `Jackett indexer` and `Jackett search categories`).
+- `Seed ratio / Minimum seeders / Minimum leechers:`  
+  Optional torrent seeding and peer thresholds (for torrent providers).
 - `Enable daily searches:`  
-  Do you want to enable daily searches for this provider.?
+  Use this provider during daily searches.
 - `Enable backlog searches:`  
-  Do you want to enable backlog searches for this provider.?
-- `Season search fallback:`  
-  Do you only want to search season packs with this provider.?
-- `Season search mode:`  
-  Do you only want to search episodes packs with this provider.?
+  Use this provider during backlog searches.
+- `Season search mode / Enable fallback:`  
+  Choose whether full-season searches look for season packs or individual episodes, and whether to fall back if needed.
 
 #### Configure Custom Newznab Providers
 
-- SickChill lets you add almost every NZB Indexer out there. The custom Newznab is the preferred way of adding an NZB indexer. You might ask yourself if it's not better to build them in? Well it's not... Firstly there are so many NZB indexers out there that it is impossible to add them all. But even a better reason is that you can search far more efficient if you add/configure the indexer manually. An indexer uses category's to search. Generally they are divided between SD, HD, Sports, Anime etc. Now lets say you only need HD releases than there is no point in adding/enabling all the others. Same if you only need Sports. This method is far more efficient than building-in a provider and using all the category's by default. Click for [Jackett specific guide](Settings-jackett).
+Add, edit, or remove custom Newznab (Usenet) indexers.
+
+> **Important:** **Do not add Jackett/Torznab here.** If you previously added a Custom Newznab provider named Jackett (from older guides), delete or disable it and use the built-in **Jackett-SC** torrent provider instead. See the [Jackett setup guide](Settings-jackett).
 
 ![configure-custom-newznab-providers](images/configure-custom-newznab-providers.png)
 
 - `Select provider:`  
-  Here you can add a new custom newznab provider by selecting --add new provider-- or modify an already added custom provider.
+  Choose `-- add new provider --` to add a new custom Newznab provider, or pick an existing one to edit.
 - `Provider name:`  
-  Here you can add the name of the provider. You can freely name it, but if you like to get a provider icon infront of the provider name than use naming like oznzb or oznzb.com as the icons are named this way.
+  Display name for the provider.
 - `Site URL:`  
-  The providers URL. Try to use HTTPS for better security if the providers allows it, otherwise HTTP.
+  The indexer's URL (HTTPS recommended when supported).
 - `API key:`  
-  Fill in your API key that your provider has provided you with.
+  Your API key from the indexer (enter `0` if none is required).
 - `Newznab search categories:`  
-  Here you can add the categories for your provider. For regular users the categories 5030 (SD) 5040 (HD) and when available 5010 (WEB-DL) are the most important ones. If you only download SD quality shows than only add the category 5030 (SD). No need to add 5040 (HD) & 5010 (WEB-DL) than. This makes searching way more efficient. There is also a category 5000 (TV) however this contains all TV related shows like anime, foreign, sports, shows, documentary, etc. Lots of witch you probably don't need, and therefor not very efficient to search. In case you are using sports you need to add the category 5060 (Sport) and when you use Anime shows add the category 5070 (Anime).  
-  Note, some NZB indexers use a different numbering scheme, but you should be able to navigate your way through.
+  Click **Fetch Categories**, select the TV categories you want on the left (commonly `5030` SD, `5040` HD, `5010` WEB-DL, `5060` Sport, `5070` Anime), then click **Update Categories** and save.
 
 #### Configure Custom Torrent Providers
 
-- SickChill let you add Torrent providers that are currently not build-in yet. The only requirement is that the Torrent site has an RSS feed. Most of them do, and some let you even customize the feed so only the results you want are added. This makes it very efficient and quick to search.
+Add custom torrent RSS feeds that are not built in.
 
 ![configure-custom-torrent-providers](images/configure-custom-torrent-providers.png)
 
 - `Select Provider:`  
-  Lets you select and add a custom torrent provider.
+  Add a new custom torrent RSS provider or edit an existing one.
 - `Provider name:`  
-  Lets you set a name for the provider.
+  Name for the provider.
 - `RSS Url:`  
-  Set here the RSS URL that you have received from the provider.
+  The RSS feed URL from your torrent site.
 - `Cookies:`  
-  Here you need to set the settings that are normally included in a cookie. Examples are user-name and password.
-- `search element:`  
-  ?
+  Optional cookie values if the feed requires authentication.
+- `Search element:`  
+  Optional RSS element name to match against if the feed uses a non-standard field.
 
 ## Subtitles Search
 
-- This section lets you set up automatic subtitle downloads.
+Configure automatic subtitle searching and downloading.
 
 ![subtitles-search](images/subtitles-search.png)
 
 - `Search Subtitles:`  
-  Enable if you want SickChill to search and download subtitles.
+  Enable automatic subtitle searching and downloading.
 - `Subtitle Languages:`  
-  Add here the subtitle languages you like SickChill to search.
+  Select the subtitle languages SickChill should search for.
 - `Subtitle Directory:`  
-  By default SickChill places the subtitles in your shows' folder. With this setting you can store them all in one folder.
+  Optional folder to store all subtitles in one place. Leave blank to store subtitles alongside the episode files.
 - `Subtitle Find Frequency:`  
-  Set how frequent SickChill should search for subtitles in hours.
+  Time in hours between subtitle scans (default: `1`).
+- `Include Specials:`  
+  Include a show's specials when searching for subtitles.
+- `Perfect matches:`  
+  Only download subtitles matching release group, video codec, audio codec, and resolution (disabling may result in out-of-sync subtitles).
 - `Subtitles History:`  
-  Enable if you like to see an entry on the history page if a subtitle is downloaded.
+  Log downloaded subtitles on the **History** page.
 - `Subtitles Multi-Language:`  
-  Some media players don't support language codes behind the subtitles like Game of Thrones S01E01_EN.srt If that is the case disable this setting and the subtitles will be named without the \_EN addition.
+  Append language codes to subtitle filenames (required when using multiple subtitle languages).
+- `Delete unwanted subtitles:`  
+  Delete unwanted subtitle languages bundled with a release.
 - `Embedded Subtitles:`  
-  MKV episodes can have build-in subtitles. If you want to ignore those enable this setting so SickChill can search for subtitles itself.
+  Ignore subtitles embedded inside video files so SickChill searches for external subtitles.
+- `Hearing Impaired Subtitles:`  
+  Download hearing-impaired (SDH/HI) subtitles when available.
+- `Forced/Foreign Subtitles:`  
+  Prefer forced subtitles for foreign-language dialogue.
 - `Extra Scripts:`  
-  This allows you to run a script after a subtitle was downloaded. Can be useful if you want to insert the subtitle into an MKV file etc.
+  Optional script(s) to run after a subtitle is downloaded (separated by `|`).
 
-#### Subtitle Plugins
+#### Subtitles Plugin
 
-- Here you can enable the preferred subtitle providers where SickChill should search for subtitles.
+Enable and order the subtitle providers SickChill searches.
 
 ![subtitles-plugin](images/subtitles-plugin.png)
 
 #### Plugin Settings
 
-- Some subtitle providers have the ability to use an account for extra functions or removing limitations. Here you can add your account details.
+Enter account credentials for subtitle providers that require or support logins.
 
 ![subtitle-accounts](images/subtitle-accounts.png)
 
 ## Post Processing
 
-- In this section you can use post process options that SickChill should preform after an episode is downloaded. For example renaming of the file etc. More information can also be found under [Post Processing](Post-Processing)
+Configure actions SickChill performs after an episode finishes downloading. More information can also be found on the [Post Processing](Post-Processing) page.
 
 ![postprocessing-1](images/PostProcMain.png)
 
 - `Enable:`  
-  Select this to allow SC to do post processing.
+  Enable the automatic post-processor to scan and process files in your Post Processing Dir. (Do not enable if you use an external post-processing script.)
 - `Post Processing Dir:`  
-  This is the folder that SickChill monitors for newly downloaded files/episodes. Once a new file is found the post-processing starts to move the file to your shows folder and take any other actions that you have configured.
-- `Process Method:`  
-  Lets you select what method should be used to move the file to your shows' folder. Move is the most used method, but the more advanced [hard linking](https://en.wikipedia.org/wiki/Hard_link) is recommended in case you want to seed the file with your torrent client.
+  Folder that SickChill monitors for completed TV downloads (for example, `/path/to/downloads`). Use separate downloading and completed folders in your download client if possible.
+- `Processing Method:`  
+  How files are placed into your show folders: `Copy`, `Move`, `Hard Link`, or `Symbolic Link`. Avoid `Move` if your torrent client continues seeding the files; [Hard Link](https://en.wikipedia.org/wiki/Hard_link) is recommended for seeding.
 - `Auto Post-Processing Frequency:`  
-  Set the frequency, in minutes, that the folder is checked for files to process. Don't go below 10 minutes as that may cause detection problems. It can happen that the next scan starts when the previous scan is still moving a file. You will receive errors that the file/folder doesn't exist etc.
+  Interval in minutes between scans (minimum `10`).
 - `Postpone post processing:`  
-  Wait if sync files are present in folder. This prevents post processing from starting and prevents errors or incomplete files. However, its strongly recommended that you set up your download client to use a separate (temp) folder for files that are still being downloaded, and that only completed files are moved to the TV Download Dir that SickChill monitors.
+  Wait to process a folder if sync/incomplete files are present.
 - `Sync File Extensions:`  
-  List of sync files to postpone processing if present in folder.
+  Comma-separated list of extensions or filename globs ignored during post-processing (e.g., `!sync,lftp-pget-status,bts,!qb`).
 - `Rename Episodes:`  
-  Set to rename episodes using the Episode Naming settings.
+  Rename episodes using your **Episode Naming** settings.
 - `Create missing show directories:`  
-  Set to create missing show directories when they get deleted or don't exist.
+  Recreate missing show directories if they were deleted.
 - `Add shows without directory:`  
-  Lets you add shows without creating a directory (not recommended)
-- `Move Associated Files:`  
-  Set to have SickChill move any files that are downloaded with the episode file like external subtitles etc. to the same location.
+  Allow adding shows without creating a directory (not recommended).
+- `Move associated files:`  
+  Move associated files (`.srt`, `.srr`, `.sfv`, etc.) with the episode during post-processing.
 - `Rename .nfo file:`  
-  In case there is already a .nfo file in the show folder SickChill will rename it to .nfo-org to prevent if from being overwritten and causing conflicts.
+  Rename an existing `.nfo` file to `.nfo-orig` to avoid conflicts.
 - `Associated file extensions:`  
-  Here you can set the extensions SickChill should keep and post processing with the episode file.
+  Comma-separated list of associated file extensions to keep while post-processing.
 - `Delete non associated files:`  
-  Let SC delete non associated files while post processing.
+  Delete non-associated files during post-processing.
 - `Change File Date:`  
-  Set last modified file date to the date that the episode aired. May not work on some systems.
+  Set the file's last-modified date to the episode's air date (some systems may ignore this).
 - `Timezone for File Date:`  
-  Set the timezone for setting file date.
-- `Unpack, Unpack Directory:`  
-  In case a rar collection is detected in the Post Processing Dir, SickChill can unrar them to _Unpack Directory_.
-- `Unrar Location, Unar Tool:`  
-  Add the path to unrar and path to an unrar tool if they are not in the system path.
-- `Delete RAR contents`
-  Delete the contents of RAR files, even if Process Method not set to move, only works with RAR archives.
-- `Follow symbolic-links`
-  Enable SC to follow down symbolic links in download directory?
-  warning: Enable only if you know what circular symbolic links are, and can verify that you have none. EXPERTS ONLY.
-- `Use Failed Downloads:`  
-  Lets you enable failed downloads. This gives you the opportunity to mark a nzb/torrent as failed and added to the failed.db, so that the same isn't downloaded again.
+  Timezone used when setting the file date (`network` or `local`).
+- `Unpack` / `Unpack Directory:`  
+  Configure how RAR archives in your download directory are handled and optionally specify a separate unpack folder.
+- `Unrar Location` / `Unar Tool:`  
+  Paths to `unrar` or `unar` if not in your system `PATH`.
+- `Delete RAR contents:`  
+  Delete extracted RAR contents even if Processing Method is not set to `Move`.
+- `Don't delete empty folders:`  
+  Leave empty folders behind after post-processing (can be overridden during manual post-processing).
+- `Follow symbolic-links:`  
+  Follow symbolic links inside the download directory (experts only; ensure there are no circular links).
 - `Use icacls:`  
-  Sets video file permissions after using the move method in post processing. _Windows only_.
+  *Windows only.* Sets video file permissions after using the `Move` method.
 - `Extra Scripts:`  
-  SickChill gives you the opportunity to run your own scripts for post-processing. See [post processing](Post-Processing) for more information.
+  Run custom scripts after SickChill's post-processing. See [Post Processing](Post-Processing) for script arguments.
 
 #### Episode Naming
 
 ![episode-naming](images/PostProcEpName.png)
 
 - `Name Pattern:`  
-  Lets you set pre-configured renaming schemes or your own custom one. The _Toggle naming legend_ list button provides a list of parameters that can be used.
+  Choose a preset naming scheme or build a custom pattern. Use the naming legend to view all available tokens.
 - `Multi-Episode Style:`  
-  Choose naming parameter for files which have multiple episodes.
+  Choose how multi-episode files are numbered.
 - `Strip Show Year:`  
-  Remove the _year_ of the show if it exists.
+  Remove the year from show names if present.
 - `No Brackets on Show Year:`  
-  Set to remove brackets on the TV show's year when renaming the file. Default has brackets.
+  Remove brackets around the show's year when renaming.
 - `Custom Air-By-Date:`  
-  Name Air-By-Date shows differently than regular shows
+  Use a separate naming pattern for air-by-date shows.
 - `Custom Sports:`  
-  Name Sports shows differently than regular shows
+  Use a separate naming pattern for sports shows.
 - `Custom Anime:`  
-  Name Anime shows differently than regular shows
+  Use a separate naming pattern, multi-episode style, and absolute-numbering option (`Add Absolute Number`, `Only Absolute Number`, or `No Absolute Number`) for anime shows.
 
 #### Metadata
 
 ![metadata](images/PostProcMetaData.png)
 
 - `Metadata Type:`  
-  Select from the multiple types of metadata.
+  Select the metadata format supported by your media player (e.g., `KODI 12+`).
 - `Select Metadata:`  
-  Select metadata to keep in series folder.
+  Choose which metadata and artwork files to store in each show folder.
 
-Recommend `Show Metadata` be selected as if your database gets corrupted the rebuilding process of `Add existing shows` will use this file and not need to search and select individually.
+Enabling at least `Show Metadata` is recommended: if your database ever needs to be rebuilt, **Add Existing Shows** uses `tvshow.nfo` to match shows automatically. See [MetaData](MetaData) for more details.
 
 ## Notifications
 
-- SickChill lets you send notifications to your favorite home Theater/NAS, Devices or Social media service.
+Notifications is organized into two tabs: **Notifier List** (to enable or disable services) and **Notifier Settings** (to configure the services you enabled).
 
-#### Home Theater/NAS
+#### Notifier List
 
-![home](images/NotificationsNAS.png)
+![notifier-list](images/NotificationsList.png)
 
-- `KODI`
-  A free and open source cross-platform media center and home entertainment system software with a 10-foot user interface designed for the living-room TV.
-- `Plex Media Server:`  
-  Experience your media on a visually stunning, easy to use interface on your Mac connected to your TV. Your media library has never looked this good!
-- `Plex Home Theater:`
-- `Emby:`  
-  Bringing all of your media together into one place has never been easier. Your Emby Server automatically converts and streams your media on-the-fly to play on any device.
-- `NMJ:`  
-  A home media server built using other popular open source technologies.  
-  The Networked Media Jukebox, or NMJ, is the official media jukebox interface made available for the Popcorn Hour 200-series.
-- `NMJv2:`  
-  The Networked Media Jukebox, or NMJv2, is the official media jukebox interface made available for the Popcorn Hour 300 & 400-series.
-- `Synology:`  
-  The Synology DiskStation NAS. Synology Indexer is the daemon running on the Synology NAS to build its media database.
-- `Synology Notifier:`  
-  Synology Notifier is the notification system of Synology DSM (DSM6 only).
-- `pyTivo:`  
-  pyTivo is both an HMO and GoBack server. This notifier will load the completed downloads to your Tivo.
+Check the services you want to use and click **Save Changes**. Services are grouped into three columns:
 
-#### Devices
+- **Home Theater / NAS**
+  - `KODI` — Open-source media center software; supports notifications and library updates.
+  - `Plex Media Server` — Media server notifications and library updates.
+  - `Plex Home Theater` — Plex client notifications.
+  - `Emby` — Media server notifications and library updates.
+  - `Jellyfin` — Open-source media server notifications and library updates.
+  - `NMJ` / `NMJv2` — Networked Media Jukebox (Popcorn Hour).
+  - `Synology` — Synology NAS media indexer updates.
+  - `Synology Notifier` — Synology DSM notification system.
+  - `pyTivo` — Load completed downloads to TiVo.
+- **Devices**
+  - `Prowl` — Push notifications for iOS.
+  - `Libnotify` — Desktop notifications on Linux/*nix systems.
+  - `Pushover` — Real-time push notifications for Android and iOS.
+  - `Pushbullet` — Push notifications across mobile and desktop browsers.
+  - `Free Mobile` — SMS API for Free Mobile (France) subscribers.
+  - `Join` — Cross-device push notifications.
+  - `Gotify` — Self-hosted push notification server.
+- **Social**
+  - `Discord` — Channel notifications via Discord webhook.
+  - `X` — Post notifications to X (formerly Twitter).
+  - `Telegram` — Notifications via Telegram bot.
+  - `Trakt` — Sync and notifications with Trakt (configure your Trakt VIP API Client ID, Client Secret, and authorization under **General -> Indexer / Data**).
+  - `Email` — Send email notifications (configurable per show).
+  - `Slack` — Channel notifications via Slack webhook.
+  - `Mattermost Webhook` / `Mattermost Bot` — Team chat notifications for Mattermost.
+  - `Rocket.Chat` — Open-source team chat notifications.
+  - `Matrix` — Open federated chat notifications.
 
-![devices](images/NotificationsDevices.png)
+#### Notifier Settings
 
-- `Growl:`  
-  A cross-platform unobtrusive global notification system.
-- `Prowl:`  
-  A Growl client for iOS.
-- `Libnotify:`  
-  The standard desktop notification API for Linux/\*nix systems. This notifier will only function if the pynotify module is installed (Ubuntu/Debian package python-notify).
-- `Pushover:`  
-  Pushover makes it easy to send real-time notifications to your Android and iOS devices.
-- `Boxcar:`  
-  Universal push notification for iOS. Read your messages where and when you want them! A subscription will be sent if needed.
-- `Boxcar2:`  
-  Read your messages where and when you want them!
-- `Notify My Android:`  
-  Notify My Android is a Prowl-like Android App and API that offers an easy way to send notifications from your application directly to your Android device.
-- `Pushalot:`  
-  Pushalot is a platform for receiving custom push notifications to connected devices running Windows Phone or Windows 8.
-- `Pushbullet:`  
-  Pushbullet is a platform for receiving custom push notifications to connected devices running Android and desktop Chrome browsers.
-- `Free Mobile:`  
-  Free Mobile is a famous French cellular network provider.
-  It provides to their customer a free SMS API.
-- `Telegram:`  
-  Telegram cloud messaging.
-- `Join:`  
-  Join, sync across your devices.
+![notifier-settings](images/NotificationsSettings.png)
 
-#### Social
-
-![social](images/NotificationsSocial.png)
-
-- `Twitter:`  
-  A social networking and micro-blogging service, enabling its users to send and read other users' messages called tweets.
-- `Trakt:`  
-  trakt helps keep a record of what TV shows and movies you are watching. Based on your favorites, trakt recommends additional shows and movies you'll enjoy!
-- `Email:`  
-  Allows configuration of email notifications on a per-show basis.  
-  Note: If using gmail, and having this error `"ERROR: SMTP AUTH extension not supported by server."` , please enable this https://www.google.com/settings/security/lesssecureapps & try settings : smtp.gmail.com , port 587 , TLS , myemail.email@gmail.com , password.
-- `Slack:`  
-  Slack brings all your team's communication together in one place, real-time messaging, archiving and search.
-- `Rocket.Chat:`  
-  Rocket.Chat is free, unlimited and open source chat software solution.
-- `Matrix:`  
-  Matrix is an open fabric for communication that anyone can participate in.
-- `Discord:`  
-  All-in-one voice and text chat for gamers that's free, secure, and works on both your desktop and phone.
+Once one or more notifiers are checked on the **Notifier List** tab, their configuration panels appear here. Each notifier lets you choose which events trigger notifications (snatch, download, subtitle download, library update, etc.), enter host/webhook/credential details, test the connection, and save changes.
 
 ## Anime
 
@@ -552,15 +550,15 @@ Recommend `Show Metadata` be selected as if your database gets corrupted the reb
 ![anidb](images/anidb.png)
 
 - `Enable:`  
-  Lets you enable the AniDB function/indexer
-- `AniDB Username:`  
-  Lets you set the AniDB Username
-- `AniDB Password:`  
-  Lets you set the AniDB Password
+  Allow SickChill to use data from AniDB.
+- `AniDB Username` / `AniDB Password:`  
+  Your AniDB account credentials.
 - `AniDB MyList:`  
-  Do you want to add the Post Processed Episodes to the MyList ?
+  Automatically add post-processed episodes to your AniDB MyList.
 
 #### Look & Feel
 
 - `Split show lists:`  
-  Separate anime and normal shows in groups
+  Separate anime and regular shows into groups on the Shows page.
+- `Split in tabs:`  
+  Display the split show lists as tabs.

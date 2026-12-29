@@ -1,58 +1,56 @@
 ## What is Post Processing?
 
-Post Processing is a name for a collection of actions that are taken after a file is downloaded. You can think of moving the file, renaming or any other process you prefer.
+Post Processing is the set of actions SickChill runs after an episode finishes downloading—such as moving or linking the file into your library, renaming it, handling associated files/subtitles, and notifying media servers.
 
 ## Post Processing Explained
 
-To start Post Processing in SickChill you have 3 possibilities. The fist (default) one is to let SickChill scan/monitor the `TV Download Dir` for newly downloaded episodes by your download client. Once SickChill detects a new file the Post processing starts. The second possibility is [Manual Post Processing](Post-Processing#manual-post-processing). The third method is using a script to inform SickChill that a new episode was downloaded. This is the ideal/preferred way for NAS devices. As this method doesn't need the constant scanning of the `TV Download Dir` it will allow the hard disks to go into sleep. Some might already be familiar with the SABtoSickbeard script that is used in combination with SABNZBz. However not all download clients support the running of those scripts after a download so SickChill can be informed.  
-For more detailed information about an individual setting see the [Main Settings Wiki](Settings-explained#post-processing).
+There are three ways to trigger Post Processing in SickChill:
+
+1. **Auto Post-Processing:** Enable automatic post-processing under **Settings -> Post Processing** so SickChill periodically scans your `Post Processing Dir` for newly completed downloads. (You can also trigger an immediate scan via **Shows -> Force Auto Post-Processing**.)
+2. **[Manual Post Processing](#manual-post-processing):** Trigger post-processing on demand for a specific folder.
+3. **External script (e.g., NZBtoMedia):** Have your download client notify SickChill immediately when a download completes. This avoids periodic folder polling and is ideal for NAS devices so drives can spin down.
+
+For full descriptions of each post-processing setting, see [Settings explained](Settings-explained#post-processing).
 
 ## Manual Post Processing
 
-Normally SickChill does Auto Post Processing, but it gives you also the possibility to Manual Post Process files. This can be handy if you have manually downloaded files and want to instantly process them in SickChill. Simply hit the button Post-Processing in the top-right corner and the following screen will appear.:
+To manually post-process downloaded files, open **Shows -> Manual Post-Processing**:
 
 ![pp](images/postprocess.png)
 
-`Enter the folder containing the episode:`  
-Browse to the folder you want to Post-Process.  
-`Process Method to be used:`  
-Lets you set the method for post-processing, you have the following options.
+- `Enter the folder containing the episode:`  
+  Browse to or enter the folder to post-process (for example, `/path/to/downloads`).
+- `Process Method to be used:`
+  - `Copy` — Copies the file into your show folder, leaving the original in your download folder.
+  - `Move` — Moves the file into your show folder (removes it from your download folder; avoid if you are still seeding a torrent).
+  - `Hard Link` — Creates a hard link in your show folder while keeping the file in your download folder (ideal for seeding torrents on the same filesystem).
+  - `Symbolic Link` — Creates a symlink in your show folder pointing to the file in your download folder (note: deleting the original breaks the link).
+- `Force already Post Processed Dir/Files:`  
+  Force re-processing of files/folders that SickChill has already processed.
+- `Mark Dir/Files as priority download:`  
+  Mark the processed release as a priority/replace download (overrides existing files even if quality is not higher).
+- `Delete files and folders:`  
+  Delete leftover source files and empty folders after manual post-processing completes.
+- `Mark download as failed:`  
+  Mark the download as failed so SickChill adds it to Failed Downloads and searches for an alternative release.
 
-- `Copy`  
-  Copy's the file to your show folder. (And so leaves a copy in your `TV Download Dir` present)
-- `Move`  
-  Moves the file to your show folder. (And so removes the file in your `TV Download Dir`) You cant use this if you are seeding the file.!
-- `Hard link`  
-  Creates a hard link in your shows folder, and leaves the file also in your `TV Download Dir`. This is ideal if you want to seed your file. Once you are done seeding simply let the download client remove the file.
-- `Symbolic link`  
-  Creates a link in your shows folder to the file inside your `TV Download Dir`. Note if you remove the file the link also doesn't work anymore.!
-
-`Force already Post Processed Dir/Files:`  
-Forces already Post Processed Dir/Files, use only in case you have problems.  
-`Mark Dir/Files as priority download:`  
-?  
-`Delete files and folders:`  
-SickChill deletes the files and folders after completion of the manual Post-Processing.  
-`Mark download as failed:`  
-Lets you mark the downloaded episode as failed, and lets SickChill search/snatch an alternative file.
-
-## Extra Scripts:
+## Extra Scripts
 
 Examples:
 
-- Windows: `C:\Python27\pythonw.exe C:\Script\test.py`
-- Linux: `python /Script/test.py`
+- Windows: `C:\path\to\pythonw.exe C:\path\to\script.py`
+- Linux / macOS: `python3 /path/to/script.py`
 
-Use single backslashes, SickChill/Python will escape them and make them double.  
-Additional scripts can be used, separated by `|`  
-Scripts are called after SickChill's own post-processing.
+Use single backslashes on Windows; SickChill/Python will handle escaping.  
+Multiple scripts can be separated by `|`.  
+Scripts run after SickChill completes its own post-processing.
 
-Parameters that are passed:
+Parameters passed to each script:
 
-- argv[0]: File-path to Script
-- argv[1]: Final full path to the episode file
-- argv[2]: Original full path of the episode file
-- argv[3]: Show indexer ID
-- argv[4]: Season number
-- argv[5]: Episode number
-- argv[6]: Episode Air Date
+- `argv[0]`: File path to the script
+- `argv[1]`: Final full path to the episode file
+- `argv[2]`: Original full path of the episode file
+- `argv[3]`: Show indexer ID
+- `argv[4]`: Season number
+- `argv[5]`: Episode number
+- `argv[6]`: Episode Air Date

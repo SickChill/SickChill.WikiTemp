@@ -32,7 +32,7 @@ _Note: You may need to `ssh` to access them_
 
 ## How do I enable debug logs to get more detailed information in my logs?
 
-Go to settings (gearwheels) ---> General ---> Advanced Settings. Enable the setting `Enable debug`. Or set in manually in your config.ini. The line is called `debug = 0` replace the 0 with 1 and save. (Make sure SickChill is not running!)
+Go to **Settings (gearwheels) -> General -> Logging** and enable `Enable debug` (then save and refresh the logger). Or set in manually in your config.ini. The line is called `debug = 0` replace the 0 with 1 and save. (Make sure SickChill is not running!)
 If you like to upload the log you can use [pastebin] (http://pastebin.org) or an equivalent site.
 
 ## Does SickChill support NAS devices?

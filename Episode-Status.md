@@ -1,57 +1,34 @@
 ## Episode Status
 
-The Episode status lets you view the current status of an episode. For example, is it already downloaded.? still Wanted? or Snatched.? etc. What the Episode Status is effects what actions SickChill will take for the future of the episode.
+Episode Status shows the current state of each episode (Wanted, Snatched, Downloaded, Skipped, etc.) and determines what actions SickChill will take for that episode.
 
 ## Status Types
 
-There are many different Status Types that are used for at what state/stage the particular episode is in. Below you find an explanation of those Status types. :
-
 - **Archived ([Quality])**
-
-  - Generally used to mark an episode as downloaded and watched
-  - it adds plus one toward the individual episode count
-  - it is included in the total episode count and added to the progress bar
-  - this is a manual setting for keeping track of physical episodes (i.e. on a disc you own) when using SickChill as a collection manager
+  - Used for episodes you own or have archived outside SickChill's show folder (e.g., on physical media or deleted after watching when `Default deleted episode status` is `Archived`).
+  - Counts toward the downloaded episode count and progress bar.
 
 - **Ignored**
-
-  - episode is not wanted by the user
-  - excludes the episode from stat counts
-  - has a zero count toward the Individual Episode Count
-  - is not included in the total episode count or progress bar
+  - Episode is not wanted and is excluded from completion statistics and progress bars.
 
 - **Skipped**
-
-  - the episode does not exist in the folder
-  - is not wanted for download
-  - is not downloaded
-  - needs to be manually changed to Wanted if it should be downloaded
-  - has a zero count toward Individual Episode Count (not the progress bar)
-  - is included in Total Episode Count (except for Specials)
+  - Episode does not exist in the folder and will not be downloaded automatically unless changed to `Wanted`.
+  - Counts as 0 toward downloaded count, but is included in the total episode count (except Specials).
 
 - **Wanted**
+  - Episode is missing and queued to be searched for and downloaded.
+  - Included in the total episode count.
 
-  - is wanted
-  - is not yet downloaded
-  - has a zero count toward the Individual Episode Count
-  - is included in the Total Episode Count
-
-- **Snatched**
-
-  - is wanted, has been found, and sent to the download client
-  - has a zero count toward the Individual Episode Count
-  - is included in the Total Episode Count
+- **Snatched** *(also **Snatched (Proper)** and **Snatched (Best)**)*
+  - A matching release has been found and sent to your download client (`Proper` for a PROPER/REPACK replacement, `Best` for a Preferred quality upgrade).
+  - Included in the total episode count.
 
 - **Failed**
-
-  - has been snatched but failed to download
-  - marks the episode as one to try for an alternative release
+  - The snatched release failed to download; marks the episode so SickChill can search for an alternative release.
 
 - **Downloaded ([Quality])**
-
-  - has been found and completed download
-  - has a one count toward Individual Episode Count
-  - is included in the Total Episode Count
-  - this can be "Low" or "Best"
-    - "Low" shades the Episode **pink** and exists when there is a higher quality still desired for download when the Custom Preset is used with Initial and Archive qualities
-    - "Best" shades the Episode **green** and exists when the download matches a desired Quality in a Preset Quality setting, or when the download matches the _highest_ desired Archive Quality in a Custom setting
+  - Episode has been downloaded and is present in your show folder.
+  - Counts toward both the downloaded count and total episode count.
+  - Episodes can be shaded differently depending on your [Quality Settings](Quality-Settings):
+    - **Allowed (upgradeable):** Shaded when the downloaded quality is in your Custom **Allowed** list and SickChill is still looking for a **Preferred** quality.
+    - **Final / Preferred:** Shaded green when the download matches a Preset quality, an **Allowed**-only Custom quality, or any **Preferred** quality.

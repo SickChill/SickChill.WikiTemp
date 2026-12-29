@@ -1,187 +1,76 @@
-## Usenet
+## Built-in Search Providers
 
-### Omgwtfnzbs!
+SickChill ships with built-in Usenet (NZB) and Torrent providers, plus support for **Custom Newznab** (Usenet) and **Custom Torrent RSS** providers. Enable and prioritize providers under **Settings -> Search Providers -> Provider Priorities**, and configure credentials/options under **Provider Options**.
 
-Website: https://omgwtfnzbs.org/
+> **Tip (Jackett):** Use the built-in **Jackett-SC** torrent provider to connect to Jackett (which in turn supports hundreds of additional public and private trackers). See the [Jackett setup guide](Settings-jackett).
 
-### NZBs.org
+## Usenet (NZB)
 
-NZBs indexer
+Built-in NZB providers:
 
-### AnimeNZB
+- **BinSearch**
+- **OMGWTFNZBs**
 
-NZB indexer specialized in
-
-### BinSearch
-
-NZB Search Engine
-
-### NZB.cat
-
-NZBs Indexer
-
-### NZBs Geek
-
-NZBs Indexer
-
-### Usenet-Crawler
-
-NZBs indexer
+For all other Usenet indexers, use **Settings -> Search Providers -> Configure Custom Newznab Providers**.
 
 ## Torrents
 
-### Custom Rss Feeds
-
-Generic torrent RSS feed parser.
-
-### HouwdDaws
-
-Nordic Torrent Community
-
-### HDBits
-
-Specializes in HD releases
-
-### BitSoup
-
-Generic private torrent site
-
-### AlphaRatio
-
-Generic private torrent site
-
-### AlphaRatio
-
-Generic private torrent site
-
-### SceneTime
-
-Generic private torrent site
-
-### BitCannon
-
-Its an open source torrent index archiving, browsing, and backup tool
-
-### BroadcastTheNet (BTN)
-
-Specializes in televizion releases
-
-### RARBG
-
-Bulgarian torrent site with their own release group "RARBG"
-
-### TorrentBytes
-
-Generic private torrent site
-
-### Speed.cd
-
-Generic private torrent site
-
-### TNTVillage
-
-Italian private torrent site ,specializes in Muxed (Dubbed) releases
-
-### Xthor
-
-Generic french private torrent site
-
-### Shazbat
-
-Generic private torrent site
-
-### TorrentProject
-
-DHT and meta search engine
-
-### IPTorrents
-
-Generic private torrent site
-
-### Strike
-
-DHT and met search engine
-
-### ExtraTorrent
-
-Public torrent site and releaser of [ettv] releases
-
-### MoreThanTV
-
-Private torrent site specialized in televizion relases
-
-### TitansOfTV
-
-Generic private torrent site
-
-### NyaaTorrents
-
-Torrent site dedicated to anime
-
-### TorrentDay
-
-Generic private torrent site
-
-### BTDigg
-
-First DHT Search engine
-
-### CPasbien
-
-Generic frech torrent site
-
-### SceneAcess
-
-Generic private torrent site
-
-### Libertalia
-
-Generic french private torrent site
-
-### TokyoToshokan
-
-Torrent site dedicated to
-
-### HDTorrents
-
-Private torrent site dedicated to HD releases
-
-### ThePirateBay
-
-"The galaxy's most resilient BitTorrent site"
-
-### TVChaosUK
-
-Generic private torrent site
-
-### BlueTigers
-
-Generic french private torrent site
-
-### FNT
-
-Generic french private torrent site
-
-### FreshOnTV
-
-Private torrent site dedicated to TV
-
-### KickAssTorrents
-
-Public torrent site
-
-### NextGen
-
-Generic private torrent site
-
-### T411
-
-Generic french private torrent site
-
-### TorrentLeech
-
-Generic private torrent site ,that only has scene releases
-
-### TransmitTheNet
-
-Generic private torrent site
+Built-in Torrent providers:
+
+- **ABNormal**
+- **AlphaRatio**
+- **ArcheTorrent**
+- **BitCannon**
+- **BJ-Share**
+- **BTN** (BroadcastTheNet)
+- **Cpasbien**
+- **Danishbits**
+- **Demonoid**
+- **EliteTorrent**
+- **EZTV**
+- **FileList**
+- **GimmePeers**
+- **HD4Free**
+- **HDBits**
+- **HDSpace**
+- **HDTorrents**
+- **HDTorrents.it**
+- **HorribleSubs**
+- **HoundDawgs**
+- **ilCorsaroNero**
+- **Immortalseed**
+- **IPTorrents**
+- **Jackett-SC** *(recommended for Jackett/Torznab trackers — see [Settings-jackett](Settings-jackett))*
+- **KickAssTorrents**
+- **LimeTorrents**
+- **MagnetDL**
+- **MoreThanTV**
+- **ncore**
+- **Nebulance**
+- **Newpct**
+- **Norbits**
+- **Nyaa**
+- **Pretome**
+- **Rarbg**
+- **SceneAccess**
+- **SceneTime**
+- **Shazbat.tv**
+- **SkyTorrents**
+- **Speedcd**
+- **ThePirateBay**
+- **TNTVillage**
+- **TokyoToshokan**
+- **torrent-paradise**
+- **Torrent9**
+- **Torrent911**
+- **TorrentBytes**
+- **TorrentDay**
+- **TorrentLeech**
+- **TorrentProject**
+- **Torrentz**
+- **TvChaosUK**
+- **XThor**
+- **YggTorrent**
+- **Zamunda**
+
+You can also add custom RSS-based torrent sites under **Settings -> Search Providers -> Configure Custom Torrent Providers**.
