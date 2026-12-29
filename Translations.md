@@ -30,7 +30,7 @@ If you are maintaining the `pot` file or using our setup.py script to manage ext
 **To update all catalogs(\*.po) with newly found msgstr**  
 `python2 setup.py update_catalog`
 
-**To compile all catalogs(_.po) to _.mo**  
+**To compile all catalogs(\_.po) to \_.mo**  
 `python2 setup.py compile_catalog`
 
 **To initialize a new language that does not exist yet**  

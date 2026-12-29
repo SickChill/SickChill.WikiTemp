@@ -17,6 +17,7 @@ SickChill includes a built-in **Jackett-SC** torrent provider.
 
    ![Jacket03](images/Jacket03.png)  
    **Note:** Semi-private and private trackers require additional details (cookies, credentials, or site API keys).
+
 4. Click **Test** on your configured indexer(s) and confirm a green check appears.  
    ![Jacket04](images/Jacket04.png)
 5. Copy the **API Key** shown in the upper-right corner of the Jackett Dashboard.  

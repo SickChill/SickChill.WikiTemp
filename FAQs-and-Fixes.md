@@ -85,7 +85,7 @@ Then run `source ~/.bashrc` in a terminal window.
 
 ## I have problems updating or my installation got corrupt. What now?
 
-You can reinstall SickChill through pip, see [pip]().
+You can reinstall SickChill through pip, see [pip](<>).
 
 ## I'm currently using the SABtoSickbeard script with SABNZB, however, failed downloads don't work.
 

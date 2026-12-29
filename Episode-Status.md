@@ -19,7 +19,7 @@ Episode Status shows the current state of each episode (Wanted, Snatched, Downlo
   - Episode is missing and queued to be searched for and downloaded.
   - Included in the total episode count.
 
-- **Snatched** *(also **Snatched (Proper)** and **Snatched (Best)**)*
+- **Snatched** _(also **Snatched (Proper)** and **Snatched (Best)**)_
   - A matching release has been found and sent to your download client (`Proper` for a PROPER/REPACK replacement, `Best` for a Preferred quality upgrade).
   - Included in the total episode count.
 

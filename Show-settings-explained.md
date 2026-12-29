@@ -61,7 +61,7 @@ Browse current popular/trending TV shows on [IMDb](https://www.imdb.com/) and ad
 ![trakt](images/trakt.png)
 
 Browse and add trending/recommended shows from [Trakt](https://trakt.tv/).  
-*Note:* **Add From Trakt Lists** appears on the Add Shows page after you save your Trakt VIP API Client ID and Client Secret under **Settings -> General -> Indexer / Data**.
+_Note:_ **Add From Trakt Lists** appears on the Add Shows page after you save your Trakt VIP API Client ID and Client Secret under **Settings -> General -> Indexer / Data**.
 
 #### Adding an existing show
 

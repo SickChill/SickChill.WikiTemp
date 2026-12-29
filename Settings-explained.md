@@ -168,7 +168,7 @@ General Configuration is organized into five tabs: **Misc**, **Indexer / Data**,
 
 ![logging-settings](images/GeneralLogging.png)
 
-*A restart is required after changing Log Dir; Enable debug requires saving and refreshing the logger.*
+_A restart is required after changing Log Dir; Enable debug requires saving and refreshing the logger._
 
 - `Log Dir:`  
   Folder where SickChill log files are written (for example, `/path/to/logs`).
@@ -464,7 +464,7 @@ Configure actions SickChill performs after an episode finishes downloading. More
 - `Follow symbolic-links:`  
   Follow symbolic links inside the download directory (experts only; ensure there are no circular links).
 - `Use icacls:`  
-  *Windows only.* Sets video file permissions after using the `Move` method.
+  _Windows only._ Sets video file permissions after using the `Move` method.
 - `Extra Scripts:`  
   Run custom scripts after SickChill's post-processing. See [Post Processing](Post-Processing) for script arguments.
 

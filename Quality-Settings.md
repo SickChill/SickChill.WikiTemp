@@ -6,7 +6,7 @@
 
 ## Quality Settings
 
-One of the most important settings is the quality setting for your shows. This tells SickChill which release qualities to search for on your NZB/Torrent providers and when to stop upgrading an episode. (For historical notes on the removal of the legacy *Archive on first match* option, see [Qualities-Changes](Qualities-Changes).)
+One of the most important settings is the quality setting for your shows. This tells SickChill which release qualities to search for on your NZB/Torrent providers and when to stop upgrading an episode. (For historical notes on the removal of the legacy _Archive on first match_ option, see [Qualities-Changes](Qualities-Changes).)
 
 ## Quality detection/determination
 
@@ -61,21 +61,23 @@ Selecting **Custom** gives you two lists:
 - **Allowed** — Qualities SickChill will accept right away. If **Preferred** is empty, the first best match from **Allowed** is final. If **Preferred** has entries, SickChill will download an **Allowed** release and keep searching for better releases until it finds one in **Preferred**.
 - **Preferred** — Target qualities that replace any **Allowed** quality (even if the Preferred quality is lower in the list). As soon as an episode matches any quality in **Preferred**, it is treated as final and will not be replaced again (except by a `PROPER`/`REPACK` if enabled).
 
-*(Note: The legacy "Archive on First Match" checkbox was removed because Preferred qualities now stop automatically on the first Preferred match.)*
+_(Note: The legacy "Archive on First Match" checkbox was removed because Preferred qualities now stop automatically on the first Preferred match.)_
 
 ## Example Custom Qualities
 
 _I only want WEB-DLs:_  
 Choose **Custom**, select `720p WEB-DL` and `1080p WEB-DL` under **Allowed**, and leave **Preferred** empty.
 
-_I want to watch right away in 720p, then upgrade once to any 1080p release:_  
+_I want to watch right away in 720p, then upgrade once to any 1080p release:_
+
 1. Select **Custom**.
 2. Under **Allowed**, choose `720p HDTV`, `720p WEB-DL`, and `720p BluRay`.
 3. Under **Preferred**, choose `1080p HDTV`, `1080p WEB-DL`, and `1080p BluRay`.
 
 SickChill may snatch a 720p release first so you can watch immediately, and then upgrade when any of your 1080p Preferred qualities is released.
 
-_I want any available release now, and eventually a 4K UHD WEB-DL or BluRay:_  
+_I want any available release now, and eventually a 4K UHD WEB-DL or BluRay:_
+
 1. Select **Custom**.
 2. Under **Allowed**, select your fallback SD/HD qualities.
 3. Under **Preferred**, select `4K UHD WEB-DL` and `4K UHD BluRay`.

@@ -40,7 +40,7 @@ Built-in Torrent providers:
 - **ilCorsaroNero**
 - **Immortalseed**
 - **IPTorrents**
-- **Jackett-SC** *(recommended for Jackett/Torznab trackers — see [Settings-jackett](Settings-jackett))*
+- **Jackett-SC** _(recommended for Jackett/Torznab trackers — see [Settings-jackett](Settings-jackett))_
 - **KickAssTorrents**
 - **LimeTorrents**
 - **MagnetDL**
